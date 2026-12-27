@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airlock | Thoughtful Game Building</title>
+<style>
+  * {box-sizing:border-box}
+  body {background:#070a0d; color:#f6f6ef; font:16px/1.45 Arial,sans-serif; margin:0}
+  main {width:min(1060px,94%);margin:4vh auto}
+  header,footer,.controls,.tune {display:flex;justify-content:space-between;align-items:center;gap:14px}
+  header,footer {font:600 13px/1.4 Consolas,monospace;letter-spacing:1.6px;padding:16px 0}
+  header {border-top:2px solid #f85425}
+  header span,output {color:#ff794e}
+  .play {position:relative;overflow:hidden}
+  canvas {display:block;width:100%}
+  h1,p {margin:0}
+  h1 {font-size:clamp(20px,3.8vw,42px);letter-spacing:-.035em;line-height:1.1}
+  .title {position:absolute;top:5%;left:4%}
+  .status {position:absolute;bottom:6%;left:4%;right:4%;pointer-events:none}
+  .meter {height:5px;background:#484f53;margin-top:12px}
+  #progress {background:#fb6138;height:100%;width:0}
+  .readout {display:flex;justify-content:space-between;font:bold clamp(11px,1.9vw,19px) Consolas,monospace}
+  .controls {margin:4px 0 26px;flex-wrap:wrap;gap:10px}
+  button {min-height:60px;flex:auto;padding:12px;color:inherit;background:#151a1f;border:1px solid #52606b;font:600 16px Arial;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+  button:hover:enabled,button:focus-visible {border-color:#ff7344}
+  #hold:enabled {background:#f45425;border-color:#f45425;color:#070908}
+  #hold:active {background:#fa7c54}
+  button:disabled {opacity:.5;cursor:default}
+  .tune {flex-wrap:wrap;justify-content:flex-start;padding:18px 0 10px;border-top:1px solid #35404a}
+  input {accent-color:#ff6234;width:min(56vw,350px);cursor:pointer}
+  #sound {flex:none;min-height:34px;font-size:13px;margin-left:auto}
+  p {color:#bec6cc}
+  footer {margin-top:22px;font-size:11px}
+  a {color:#a3b3bd}
+  @media(max-width:600px){header,footer{font-size:10px;letter-spacing:.5px}.controls{gap:6px}button{font-size:14px;min-height:46px}main{margin:1vh auto}.meter{margin-top:5px}.title{top:4%}.tune{gap:10px}#sound{margin-left:0}}
+  @media(max-height:480px) and (orientation:landscape){
+    main{margin:0 auto} header{display:none}
+    .play{max-width:calc((100svh - 70px)*16/9);margin:auto}
+    .controls{margin-top:4px} .controls button{min-height:48px;font-size:14px}
+    h1{font-size:5.2svh}
+  }
+</style>
+<main>
+  <header>THOUGHTFUL GAME BUILDING <span>01 / AIRLOCK</span></header>
+  <section class="play">
+    <canvas width="1600" height="900" aria-label="The player is at the door on the right. A machine approaches from the left."></canvas>
+    <div class="title"><h1 id="title" aria-live="polite">Get through the airlock.</h1></div>
+    <div class="status">
+      <div class="readout"><span id="time">OVERRIDE 4.0s</span><span id="scan">SCANNER 1/1</span></div>
+      <div class="meter"><div id="progress"></div></div>
+    </div>
+  </section>
+  <div class="controls">
+    <button id="hold" aria-keyshortcuts="Space">Hold to open [Space]</button>
+    <button id="cell" aria-keyshortcuts="B">Spend battery [B]</button>
+    <button id="reset" aria-keyshortcuts="R">Retry [R]</button>
+  </div>
+  <p>Hold for four seconds to keep your scanner. Spend its only battery to open the door instantly and face the dark without it. The machine starts moving when you act.</p>
+  <div class="tune">
+    <label for="arrival">Time until contact</label>
+    <input id="arrival" type="range" min="2" max="6" step=".1" value="3.6">
+    <output id="seconds" for="arrival">3.6s</output>
+    <button id="sound" aria-pressed="false">Sound off</button>
+  </div>
+  <p>Adjust the timing to restart. Try 3.6 seconds, then 4.5. At what point do you risk waiting?</p>
+  <footer>DESIGN STUDY / 01 <a href="https://github.com/KyleBuildsAI/thoughtful-game-building">Get the skill</a></footer>
+</main>
+<script src="airlock.js"></script>
+<script>
+const byId=id=>document.getElementById(id);
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d'), deck=new Image();
+ctx.scale(1.25,1.25);
+const hold=byId('hold'),cell=byId('cell'),reset=byId('reset'),arrival=byId('arrival');
+let state=Airlock.fresh(), down=false, last=0, audio, sound=false;
+function tick(frequency, duration=.09) {
+  if(!sound || !audio) return;
+  const osc=audio.createOscillator(), amp=audio.createGain(), start=audio.currentTime;
+  osc.frequency.setValueAtTime(frequency,start);
+  osc.frequency.exponentialRampToValueAtTime(frequency*.56,start+duration);
+  amp.gain.setValueAtTime(.045,start); amp.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  osc.connect(amp); amp.connect(audio.destination); osc.start(); osc.stop(start+duration);
+}
+byId('sound').onclick=e=>{
+  if(!audio) audio=new AudioContext();
+  audio.resume(); sound=!sound;
+  e.target.textContent=sound?'Sound on':'Sound off';
+  e.target.setAttribute('aria-pressed',String(sound));tick(760);
+};
+function restart() {
+  state=Airlock.fresh(Number(arrival.value)); down=false; last=performance.now();
+  hold.disabled=cell.disabled=false;
+  byId('seconds').textContent=state.arrival.toFixed(1)+'s';
+  byId('title').textContent='Get through the airlock.';
+}
+function advance(now) {
+  if (!last) last=now;
+  const prev=state.ending, beat=Math.floor(state.time*3);
+  Airlock.step(state,Math.max(0,now-last)/1000,down,false);
+  last=now;
+  if (!prev && state.ending) finish();
+  else if(beat!==Math.floor(state.time*3)) tick(215+90*state.time/state.arrival);
+}
+function finish(){
+  hold.disabled=cell.disabled=true;
+  const results={caught:'Caught before the door opened.',manual:'Through. Scanner online.',battery:'Through. Scanner offline.'};
+  byId('title').textContent=results[state.ending];
+  tick(state.ending==='caught'?148:1120,.3);
+}
+function press(value) {
+  advance(performance.now()); down=value && !state.ending;
+}
+function spend(){
+  advance(performance.now());
+  if(!state.ending){ Airlock.step(state,0,false,true); finish(); }
+}
+hold.onpointerdown=e=>{if(e.button===0){hold.setPointerCapture(e.pointerId); press(true);}};
+hold.onpointerup=hold.onpointercancel=hold.onlostpointercapture=()=>press(false);
+hold.oncontextmenu=e=>e.preventDefault();
+cell.onclick=spend; reset.onclick=restart; arrival.oninput=restart;
+window.addEventListener('keydown',e=>{
+  if(e.altKey || e.ctrlKey || e.metaKey) return;
+  if(e.code==='Space') e.preventDefault();
+  if(e.repeat) return;
+  if(e.code==='Space') press(true);
+  if(e.code==='KeyB') spend();
+  if(e.code==='KeyR') restart();
+});
+window.addEventListener('keyup',e=>{if(e.code==='Space')press(false);});
+window.onblur=()=>{down=false;};
+function frame(now){
+  advance(Math.max(last,now));
+  Airlock.draw(ctx,deck,state,now/1000,{compact:canvas.clientWidth<610});
+  byId('time').textContent=state.ending==='battery'?'DOOR OPEN':'OVERRIDE '+(4-state.held).toFixed(1)+'s';
+  byId('scan').textContent=state.ending==='battery'?'SCANNER 0/1':'SCANNER 1/1';
+  byId('progress').style.width=(state.ending==='battery'?100:25*state.held)+'%';
+  requestAnimationFrame(frame);
+}
+deck.onload=()=>requestAnimationFrame(frame);
+deck.src='deck.png';
+</script></html>
