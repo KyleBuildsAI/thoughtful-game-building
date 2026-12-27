@@ -1,7 +1,7 @@
 <p align="center">
   <a href="https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/thoughtful-game-building-skill.zip"><strong>Download the skill (ZIP)</strong></a> &nbsp; / &nbsp;
   <a href="#install">Install in Claude or Codex</a> &nbsp; / &nbsp;
-  <a href="https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/Airlock.html">Download Airlock</a> &nbsp; / &nbsp;
+  <a href="https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/Playable-Examples.zip">Play the examples (ZIP)</a> &nbsp; / &nbsp;
   <a href="https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/Thoughtful-Game-Building.mp4">Download the video</a>
 </p>
 
@@ -13,15 +13,19 @@
 
 **Starting from scratch?** Say you want a rooftop chase. What makes the player hesitate at the edge? A safer route costs time. A shortcut means risking a jump. Try that choice across two rooftops before you build the city.
 
-**Already have a build?** Describe the moment that feels wrong. Here's what that can look like.
+**Already have a build?** Describe the moment that feels wrong. With access to your project, the assistant can trace what happens and give you two versions to compare. It can check whether a jump is possible. **You decide whether it feels fair.**
+
+## Try three playable examples
+
+[Download all three games](https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/Playable-Examples.zip), extract the ZIP, and open any HTML file in a browser. Each example lets you compare two versions, tune one setting, and play it yourself.
 
 | What you tell the assistant | What it can help you test |
 | --- | --- |
-| "I pressed jump. Why did I fall?" | Replay the same jump twice. On the second run, let the game accept a press up to a tenth of a second after you leave the ledge. Keep the gap and jump height the same. |
-| "My shots feel weak." | Keep the damage the same. Try a version where the target recoils when it's hit. |
-| "Everyone misses this turn." | Keep the car speed and road layout. Put a warning before the bend and watch when drivers start to steer. |
+| [Roofline](https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/Roofline.html) · 2D platformer<br>"I pressed jump. Why did I fall?" | Replay the same jump twice. On the second run, let the game accept a press up to a tenth of a second after you leave the ledge. Keep the gap and jump height the same. |
+| [Impact](https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/Impact.html) · 2D shooter<br>"My shots feel weak." | Keep the damage the same. Try a version where the target recoils when it's hit. |
+| [Last Light](https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/Last-Light.html) · 3D racing<br>"Everyone misses this turn." | Keep the car speed and road layout. Put a warning before the bend and watch when drivers start to steer. |
 
-With access to your project, the assistant can build those comparisons and give you controls to tune them while you play. It can check whether a jump is possible. **You decide whether it feels fair.**
+The replays use scripted controls. Last Light needs a browser with WebGL 2.
 
 ## Four seconds at the airlock
 
@@ -32,11 +36,11 @@ https://github.com/user-attachments/assets/df8cead8-f518-4864-9c8d-0c1d0853844b
 <p align="center">
   <a href="https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/thoughtful-game-building-skill.zip"><strong>Download the skill (ZIP)</strong></a> &nbsp; / &nbsp;
   <a href="#install">Install in Claude or Codex</a> &nbsp; / &nbsp;
-  <a href="https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/Airlock.html">Download Airlock</a> &nbsp; / &nbsp;
+  <a href="https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/Playable-Examples.zip">Play the examples (ZIP)</a> &nbsp; / &nbsp;
   <a href="https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/Thoughtful-Game-Building.mp4">Download the video</a>
 </p>
 
-Open **Airlock.html** in your browser. Hold the override for four seconds to keep the scanner, or use its battery to escape immediately. At 3.6 seconds the machine catches you before the override finishes. Change **Time until contact** to 4.5 seconds and play again. Now either approach can work.
+[Download Airlock](https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/Airlock.html) and open the file in your browser. Hold the override for four seconds to keep the scanner, or use its battery to escape immediately. At 3.6 seconds the machine catches you before the override finishes. Change **Time until contact** to 4.5 seconds and play again. Now either approach can work.
 
 ## Install
 
