@@ -1,18 +1,42 @@
+<p align="center">
+  <a href="https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/thoughtful-game-building-skill.zip"><strong>Download the skill (ZIP)</strong></a> &nbsp; / &nbsp;
+  <a href="#install">Install in Claude or Codex</a> &nbsp; / &nbsp;
+  <a href="https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/Airlock.html">Download Airlock</a> &nbsp; / &nbsp;
+  <a href="https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/Thoughtful-Game-Building.mp4">Download the video</a>
+</p>
+
 ![Thoughtful Game Building. An engineer faces a sealed airlock.](media/cover.png)
 
-**A game design skill for Claude and Codex.** Turn a vague problem like "the combat feels flat" into one change you can play, adjust, and compare.
+## What does this skill do?
 
-[**Download the skill (ZIP)**](https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/thoughtful-game-building-skill.zip) &nbsp; / &nbsp; [Install](#install) &nbsp; / &nbsp; [Download the 28-second video](https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/Thoughtful-Game-Building.mp4)
+**Thoughtful Game Building gives Claude and Codex a process for designing a game around what the player does.** The download is a single [instruction file](skills/thoughtful-game-building-skill/SKILL.md). You bring the idea or an existing game. The assistant uses the instructions to help you work out what to build, make a small playable version, and improve it with you.
+
+**Starting from scratch?** Say you want a rooftop chase. What makes the player hesitate at the edge? A safer route costs time. A shortcut means risking a jump. Try that choice across two rooftops before you build the city.
+
+**Already have a build?** Describe the moment that feels wrong. Here's what that can look like.
+
+| What you tell the assistant | What it can help you test |
+| --- | --- |
+| "I pressed jump. Why did I fall?" | Replay the same jump twice. On the second run, let the game accept a press up to a tenth of a second after you leave the ledge. Keep the gap and jump height the same. |
+| "My shots feel weak." | Keep the damage the same. Try a version where the target recoils when it's hit. |
+| "Everyone misses this turn." | Keep the car speed and road layout. Put a warning before the bend and watch when drivers start to steer. |
+
+With access to your project, the assistant can build those comparisons and give you controls to tune them while you play. It can check whether a jump is possible. **You decide whether it feels fair.**
 
 ## Four seconds at the airlock
 
+Watch what happens when the only battery that powers your scanner can also open a door. The first version gives you two buttons, but only one way to survive.
+
 https://github.com/user-attachments/assets/df8cead8-f518-4864-9c8d-0c1d0853844b
 
-Your scanner runs on one battery. You can use it to open the door instantly, or hold the override for four seconds and keep the scanner for the dark on the other side.
+<p align="center">
+  <a href="https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/thoughtful-game-building-skill.zip"><strong>Download the skill (ZIP)</strong></a> &nbsp; / &nbsp;
+  <a href="#install">Install in Claude or Codex</a> &nbsp; / &nbsp;
+  <a href="https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/Airlock.html">Download Airlock</a> &nbsp; / &nbsp;
+  <a href="https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/Thoughtful-Game-Building.mp4">Download the video</a>
+</p>
 
-The machine behind you reaches the door in 3.6 seconds. How much choice do you really have?
-
-[**Download the playable example**](https://github.com/KyleBuildsAI/thoughtful-game-building/releases/latest/download/Airlock.html) and open it in a browser. Set **Time until contact** to 4.5 seconds and try again. The door hasn't changed. Now you have half a second to decide whether to risk it.
+Open **Airlock.html** in your browser. Hold the override for four seconds to keep the scanner, or use its battery to escape immediately. At 3.6 seconds the machine catches you before the override finishes. Change **Time until contact** to 4.5 seconds and play again. Now either approach can work.
 
 ## Install
 
@@ -34,6 +58,4 @@ Or unzip the same download and put the folder containing `SKILL.md` in [your Cod
 
 > Use Thoughtful Game Building. I want a puzzle that takes about five minutes. Let me play a rough version without telling me the solution.
 
-The skill walks through the player's goal, repeated actions, level layout, controls, sound, and playtesting. It asks the assistant to preserve your settings and map edits, and to say what it couldn't test. You decide what feels right.
-
-[Read the full skill](skills/thoughtful-game-building-skill/SKILL.md) or [inspect the example](demo/). It works independently. [Finish Line](https://github.com/KyleBuildsAI/finish-line) is optional.
+The skill works on its own. [Finish Line](https://github.com/KyleBuildsAI/finish-line) is optional. [Read the design and playtesting guide](skills/thoughtful-game-building-skill/SKILL.md) or [inspect the Airlock example](demo/).
