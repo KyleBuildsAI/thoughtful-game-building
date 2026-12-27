@@ -6,6 +6,8 @@
 
 ## Four seconds at the airlock
 
+https://github.com/user-attachments/assets/df8cead8-f518-4864-9c8d-0c1d0853844b
+
 Your scanner runs on one battery. You can use it to open the door instantly, or hold the override for four seconds and keep the scanner for the dark on the other side.
 
 The machine behind you reaches the door in 3.6 seconds. How much choice do you really have?
